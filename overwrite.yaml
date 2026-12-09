@@ -27,7 +27,7 @@ dns:
     nameserver: ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query', 119.29.29.29, 223.5.5.5, 'tls://223.5.5.5:853', 'tls://223.6.6.6:853']
     fallback: ['https://223.5.5.5/dns-query', 'https://doh.pub/dns-query']
     fallback-filter: { geoip: false }
-    proxy-groups:
+proxy-groups:
   - name: 🚀 默认代理
     type: select
     proxies:
