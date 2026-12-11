@@ -21,7 +21,14 @@ external-controller: 0.0.0.0:9090
 secret: ""
 external-ui: ui
 external-ui-url: "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip"
-
+experimental:
+    ignore-resolve-fail: true
+cfw-latency-timeout: 8000
+cfw-latency-url: 'http://YouTube.com/generate_204'
+cfw-conn-break-strategy: true
+hosts:
+    mtalk.google.com: 108.177.125.188
+    services.googleapis.cn: 74.125.203.94
 # 嗅探
 sniffer:
   enable: true
