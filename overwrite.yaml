@@ -1,19 +1,50 @@
+# 必读！！！
+# 此配置为覆写配置模板，不含节点以及订阅配置，不知道用途的不要用。
+# 机场订阅
+
+# 全局配置 
 mixed-port: 7890
-ipv6: true
-udp: true
 allow-lan: true
-bind-address: '*'
-mode: rule
-log-level: info
+bind-address: "*"
+udp: true
+ipv6: true
 unified-delay: true
-experimental:
-    ignore-resolve-fail: true
-cfw-latency-timeout: 8000
-cfw-latency-url: 'http://YouTube.com/generate_204'
-cfw-conn-break-strategy: true
-hosts:
-    mtalk.google.com: 108.177.125.188
-    services.googleapis.cn: 74.125.203.94
+tcp-concurrent: true
+log-level: info
+keep-alive-idle: 600
+keep-alive-interval: 15
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+external-controller: 0.0.0.0:9090
+secret: ""
+external-ui: ui
+external-ui-url: "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip"
+
+# 嗅探
+sniffer:
+  enable: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "Mijia Cloud"
+    - "+.push.apple.com"
+
+# 入站
+tun:
+  enable: true
+  stack: mixed   ##如果内核版本大于v1.19.31，此处可以改为自研协议栈 mips ，理论上性能更好。
+  dns-hijack: ["any:53", "tcp://any:53"]
+  auto-route: true
+  auto-redirect: true
+  auto-detect-interface: true
 dns:
     enable: true
     listen: '127.0.0.1:1053'
