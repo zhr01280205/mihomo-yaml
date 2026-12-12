@@ -10,7 +10,16 @@ log-level: info
 unified-delay: true
 tcp-concurrent: true
 ipv6: false
-external-controller: 127.0.0.1:9090
+
+# ==============================
+# zashboard面板
+# ==============================
+external-controller: 0.0.0.0:9090
+secret: ""
+external-ui: ui
+external-ui-url: "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip"
+experimental:
+    ignore-resolve-fail: true
 
 # ==============================
 # DNS 设置
