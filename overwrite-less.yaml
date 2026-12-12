@@ -3,7 +3,7 @@
 # 只需修改订阅链接和自建节点即可使用
 # ==============================
 
-mixed-port: 7890
+mixed-port: 7896
 allow-lan: true
 bind-address: "*"
 udp: true
