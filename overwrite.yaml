@@ -61,6 +61,13 @@ dns:
   nameserver:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
+  # 机场节点域名改走直连 UDP 解析（严格遵循短 TTL），避免 DoH 缓存让 mihomo 拨到已轮换下线的旧 IP
+  # 下面 4 条是当前机场的节点域名 + CNAME 落地域名；若机场更换落地域名，需同步更新
+  nameserver-policy:
+    "+.jiedddym.com": [223.5.5.5, 119.29.29.29]
+    "+.hgcfvgu.online": [223.5.5.5, 119.29.29.29]
+    "+.ghfgjytf.xyz": [223.5.5.5, 119.29.29.29]
+    "+.jueduibupao.top": [223.5.5.5, 119.29.29.29]
 proxy-groups:
   - name: 🚀 默认代理
     type: select
@@ -422,74 +429,74 @@ proxy-groups:
   - name: 🔯 香港故转
     type: fallback
     include-all: true
-    interval: 300
+    interval: 90
     filter: (?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|深|美)).)*$
   - name: 🔯 日本故转
     type: fallback
     include-all: true
-    interval: 300
+    interval: 90
     filter: (?=.*(日|JP|(?i)Japan))^((?!(港|台|韩|新|美)).)*$
   - name: 🔯 狮城故转
     type: fallback
     include-all: true
-    interval: 300
+    interval: 90
     filter: (?=.*(新加坡|坡|狮城|SG|Singapore))^((?!(台|日|韩|深|美)).)*$
   - name: 🔯 美国故转
     type: fallback
     include-all: true
-    interval: 300
+    interval: 90
     filter: (?=.*(美|US|(?i)States|America))^((?!(港|台|韩|新|日)).)*$
   - name: 🔯 台湾故转
     type: fallback
     include-all: true
-    interval: 300
+    interval: 90
     filter: (?=.*(台|TW|(?i)Taiwan))^((?!(港|日|韩|新|美)).)*$
   - name: 🔯 韩国故转
     type: fallback
     include-all: true
-    interval: 300
+    interval: 90
     filter: (?=.*(韩|KR|(?i)Korea))^((?!(港|台|日|新|美)).)*$
   - name: ♻️ 香港自动
     type: url-test
     include-all: true
-    tolerance: 20
-    interval: 300
+    tolerance: 100
+    interval: 90
     filter: (?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|深|美)).)*$
   - name: ♻️ 日本自动
     type: url-test
     include-all: true
-    tolerance: 20
-    interval: 300
+    tolerance: 100
+    interval: 90
     filter: (?=.*(日|JP|(?i)Japan))^((?!(港|台|韩|新|美)).)*$
   - name: ♻️ 狮城自动
     type: url-test
     include-all: true
-    tolerance: 20
-    interval: 300
+    tolerance: 100
+    interval: 90
     filter: (?=.*(新加坡|坡|狮城|SG|Singapore))^((?!(港|台|韩|日|美)).)*$
   - name: ♻️ 美国自动
     type: url-test
     include-all: true
-    tolerance: 20
-    interval: 300
+    tolerance: 100
+    interval: 90
     filter: (?=.*(美|US|(?i)States|America))^((?!(港|台|日|韩|新)).)*$
   - name: ♻️ 台湾自动
     type: url-test
     include-all: true
-    tolerance: 20
-    interval: 300
+    tolerance: 100
+    interval: 90
     filter: (?=.*(台|TW|(?i)Taiwan))^((?!(港|日|韩|新|美)).)*$
   - name: ♻️ 韩国自动
     type: url-test
     include-all: true
-    tolerance: 20
-    interval: 300
+    tolerance: 100
+    interval: 90
     filter: (?=.*(韩|KR|(?i)Korea))^((?!(港|台|日|新|美)).)*$
   - name: ♻️ 自动选择
     type: url-test
     include-all: true
-    tolerance: 20
-    interval: 300
+    tolerance: 100
+    interval: 90
     filter: ^((?!(DIRECT)).)*$
   - name: 🌐 全部节点
     type: select
