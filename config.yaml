@@ -726,7 +726,7 @@ proxy-providers:
   substore:
     # 原来就有的这些保持不动
     type: http
-    url: http://192.168.31.9:3331/blbl/download/collection/substore
+    url: "订阅链接"
     path: ./proxy_providers/substore.yaml
     interval: 43200
 
